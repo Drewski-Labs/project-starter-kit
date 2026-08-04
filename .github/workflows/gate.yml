@@ -78,8 +78,12 @@ jobs:
         # e.g. npm audit --audit-level=high / pip-audit / govulncheck
         run: echo "TODO - SCA scan"
 
-      # Optional but cheap: catch broken internal doc links before they ship
-      # (docs/KIT_FEEDBACK.md K14 — overview prose + links rot first). e.g. lychee /
-      # markdown-link-check over docs/ and the top-level *.md.
-      # - name: docs link-check
-      #   run: echo "TODO - link-check (optional)"
+      # Docs check — frontmatter validation AND link resolution. NOT optional, and not a
+      # later nicety: a docs gate that validates frontmatter but never resolves a link will
+      # print OK over a hundred broken links indefinitely (docs/00_WAYS_OF_WORKING.md §10,
+      # "Unasked-Question Gate"). §4 of that doc carries the policy this step needs —
+      # doc→doc strict everywhere; doc→code strict in current-system docs and
+      # permitted-but-printed in dated records; skip fenced code; strip `:227` line refs.
+      - name: docs check (frontmatter + links)
+        # e.g. a project script over docs/ and the top-level *.md
+        run: echo "TODO - docs check"

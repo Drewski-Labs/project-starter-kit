@@ -1,3 +1,8 @@
+---
+id:     DOC-DOCS-MAP
+type:   index
+status: Living
+---
 # Documentation map
 
 This is the authoritative map of the kit's docs: the **numbering scheme**, what each doc
@@ -44,6 +49,7 @@ file when its stage arrives.
 | [`ENGINEERING_STANDARDS.md`](ENGINEERING_STANDARDS.md) | Conventions, the Definition of Done, and opt-in recommended patterns. |
 | [`TESTING_STRATEGY.md`](TESTING_STRATEGY.md) | Test layers and the gate. |
 | [`SECURITY.md`](SECURITY.md) | Secrets, data handling, authn/authz, dependency scanning. |
+| [`DEPLOYMENT.md`](DEPLOYMENT.md) | The deployment constraints that are nearly free at commit zero and breaking changes afterwards — API base path, deny-by-default build context, identity across restores, the demo-instance pattern. Read **before** the first deploy, not at it. The project's concrete deployment goes in `DEPLOY_CONTRACT.md` (situational template, below). |
 | [`KIT_FEEDBACK.md`](KIT_FEEDBACK.md) | A running log of improvements to **this baseline kit** found while building the project, for a later kit pass. Carry the stub; append as lessons surface ([`00_WAYS_OF_WORKING.md`](00_WAYS_OF_WORKING.md) §9). |
 
 ## Per-project folders
@@ -74,6 +80,7 @@ Copied only when a specific kind of work comes up, not per numbered doc:
 | Template | When |
 | -------- | ---- |
 | [`SCHEMA-MAP-TEMPLATE.md`](../templates/SCHEMA-MAP-TEMPLATE.md) | A bulk import/ETL will be prepared by an agent or person without repo access (see [`SECURITY.md`](SECURITY.md)'s ETL-artifact split). |
+| [`DEPLOY-CONTRACT-TEMPLATE.md`](../templates/DEPLOY-CONTRACT-TEMPLATE.md) | The project is about to be deployed somewhere real → `docs/DEPLOY_CONTRACT.md`. Read [`DEPLOYMENT.md`](DEPLOYMENT.md) first — two of its rules are breaking changes once anything has shipped. |
 
 ## Target `docs/` tree (once a project is underway)
 
@@ -90,6 +97,8 @@ docs/
 ├─ 06_API_CONTRACT.md        # interface contract      (fill-in)
 ├─ 07_NFR.md                 # non-functional / ops    (fill-in · hardening)
 ├─ ARCHITECTURE.md  ENGINEERING_STANDARDS.md  TESTING_STRATEGY.md  SECURITY.md   (carry as-is)
+├─ DEPLOYMENT.md             # deployment constraints  (carry as-is · read before first deploy)
+├─ DEPLOY_CONTRACT.md        # this project's deployment   (fill-in · when it ships)
 ├─ KIT_FEEDBACK.md           # baseline-kit improvements   (carry stub · append)
 ├─ adr/                      # ADR-0000 meta + ADR-0001… one per decision
 ├─ features/                 # one feature spec per feature
