@@ -65,6 +65,7 @@ baseline-starter/
 │     └─ ADR-TEMPLATE.md
 ├─ templates/
 │  ├─ DISCOVERY-GUIDE.md            # agent's intake-conversation playbook (read, not filled)
+│  ├─ README-TEMPLATE.md            # the PROJECT's front page (first docs round — see below)
 │  ├─ SPIKE-REPORT-TEMPLATE.md      # time-boxed investigations
 │  ├─ UX-SPEC-TEMPLATE.md           # flows + screen states (forces the UI)
 │  ├─ PRD-TEMPLATE.md               # problem / goals / non-goals / journeys
@@ -95,6 +96,11 @@ baseline-starter/
 - **Fill in per project** (from `templates/`): the intake record, PRD, roadmap, feature
   specs, UX specs, domain/data models, API contract, the NFR / operational-readiness doc,
   spikes, status reports, and each stack/decision ADR.
+- **Renamed, then replaced:** this file. **This `README.md` describes the *kit*** — in your
+  project's first docs round, `git mv README.md KIT-README.md` and write a new `README.md`
+  from [`templates/README-TEMPLATE.md`](templates/README-TEMPLATE.md) so the repo's front
+  page describes *your project*. See
+  [`docs/README.md`](docs/README.md) → "The repo front page".
 - **Carry the stub, then append:** `docs/KIT_FEEDBACK.md` — log baseline-kit improvements you
   discover while building, so a later kit pass can fold them back in
   ([`docs/00_WAYS_OF_WORKING.md`](docs/00_WAYS_OF_WORKING.md) §9).

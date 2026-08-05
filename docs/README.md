@@ -79,6 +79,7 @@ Copied only when a specific kind of work comes up, not per numbered doc:
 
 | Template | When |
 | -------- | ---- |
+| [`README-TEMPLATE.md`](../templates/README-TEMPLATE.md) | The first docs round → the repo's own `README.md`. See "The repo front page" below — this one has a **rename** step attached to it. |
 | [`SCHEMA-MAP-TEMPLATE.md`](../templates/SCHEMA-MAP-TEMPLATE.md) | A bulk import/ETL will be prepared by an agent or person without repo access (see [`SECURITY.md`](SECURITY.md)'s ETL-artifact split). |
 | [`DEPLOY-CONTRACT-TEMPLATE.md`](../templates/DEPLOY-CONTRACT-TEMPLATE.md) | The project is about to be deployed somewhere real → `docs/DEPLOY_CONTRACT.md`. Read [`DEPLOYMENT.md`](DEPLOYMENT.md) first — two of its rules are breaking changes once anything has shipped. |
 
@@ -114,6 +115,25 @@ Pair with the agent to run **discovery**, guided by
 [`../templates/DISCOVERY-GUIDE.md`](../templates/DISCOVERY-GUIDE.md) (a read-only playbook);
 capture it in [`01_INTAKE.md`](01_INTAKE.md). The intake names the first **spike**; the
 spike de-risks the bet; *then* the PRD and the rest of the narrative get written.
+
+## The repo front page
+
+A fresh copy of the kit arrives with a root `README.md` describing **the kit**. That is
+correct for the kit's own repo and wrong for yours the moment a project starts — leave it
+and the repo's front page advertises the starter kit indefinitely, while the kit's overview
+and the project's overview fight over one file.
+
+**In the first docs round, hand the front page over to the project:**
+
+1. `git mv README.md KIT-README.md` — the kit's overview keeps its content and its links,
+   just not the front page.
+2. Copy [`../templates/README-TEMPLATE.md`](../templates/README-TEMPLATE.md) to `README.md`
+   and fill it in: name, one-liner, status, the stack per `ADR-0001`, links into `docs/`,
+   and a pointer to the newest status report.
+
+From then on the project README is **living** — update its Status section in the same change
+as each status report, the same way any other doc moves with the code
+([`00_WAYS_OF_WORKING.md` §9](00_WAYS_OF_WORKING.md)).
 
 > Keep docs and code in sync **in the same change**. A change to data shape, interface, or
 > architecture updates the corresponding doc in the same commit.

@@ -369,6 +369,17 @@ executes a flawed plan flawlessly:
   summary. Anything not done stays visible (⚠ + reason + owner) so a snapshot never
   overstates "done." This is what makes hand-offs between sessions/context windows clean and
   honest — and it doubles as the per-block review record.
+- **Hand over the two artifacts that actually merge the work.** A status report says what
+  happened; it doesn't land the change. With it, produce **(1) a single-line Conventional
+  Commit message** and **(2) a PR description filled into
+  [`../.github/PULL_REQUEST_TEMPLATE.md`](../.github/PULL_REQUEST_TEMPLATE.md)** — written
+  out, ready to paste, right-sized to the change (a one-line docs fix gets a commit line and
+  nothing more). **Fill it honestly:** a check that genuinely doesn't apply is marked **n/a
+  with its reason**, never quietly ticked to make the list look complete, and anything
+  deferred is named under *Carries / follow-ups*. The value is in the timing — filling the
+  DoD checklist **while the work is fresh** surfaces the box you can't honestly tick at the
+  moment you can still do something about it, rather than at review, when the incentive is
+  to tick it and move on.
 - **End each milestone handoff-ready, with the next session's kickoff prompt.** When a
   roadmap item reaches `Done`, the project must be resumable cold: gate green, docs updated,
   the status report's **Resume here** current. Close that report with a **copy-pasteable
