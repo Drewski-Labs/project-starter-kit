@@ -146,6 +146,6 @@ spike or one slice.
 The **re-sequencing log** (why the order changed) and the **done/shipped ledger**
 (completed items, newest first) are append-only and live in the sibling
 `03_ROADMAP-HISTORY.md`, from
-[`ROADMAP-HISTORY-TEMPLATE.md`](ROADMAP-HISTORY-TEMPLATE.md) — kept separate so this living
+[`ROADMAP-HISTORY-TEMPLATE.md`](../templates/ROADMAP-HISTORY-TEMPLATE.md) — kept separate so this living
 plan never bloats under its own history. Append an entry there whenever a spike, surprise,
 or new constraint moves, defers, or drops an item, and whenever an item ships.

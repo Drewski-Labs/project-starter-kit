@@ -18,14 +18,15 @@
 # ============================================================================
 name: gate
 
-# Manual-only by default, so a freshly-cloned, not-yet-wired kit never shows a red ✗ on
-# every push — noise that trains people to ignore CI (docs/KIT_FEEDBACK.md K1). Once the
-# steps below are wired to your stack, ENABLE auto-triggers by uncommenting pull_request/push.
+# The `docs` job below runs on every push/PR from commit zero — it needs no stack, so there
+# is nothing to wire and no reason to defer it. The `stack` job stays MANUAL-ONLY until you
+# wire it, so a freshly-cloned kit never shows a red ✗ on every push — noise that trains
+# people to ignore CI (docs/KIT_FEEDBACK.md K1).
 on:
   workflow_dispatch:
-  # pull_request:
-  # push:
-  #   branches: [main] # adjust to your default branch
+  pull_request:
+  push:
+    branches: [main] # adjust to your default branch
 
 # Cancel superseded runs on the same ref.
 concurrency:
@@ -33,7 +34,31 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  gate:
+  # ==========================================================================
+  # Docs gate — REAL, and runnable from commit zero. Python 3 stdlib only, no
+  # dependencies, no package manifest, so it works before a stack is chosen.
+  # Frontmatter + link resolution + table/heading/README-tree drift; policy in
+  # docs/00_WAYS_OF_WORKING.md §4. Its own self-test runs first: a gate nobody
+  # has watched fail is an assertion about itself, not a check.
+  # ==========================================================================
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: docs gate — self-test
+        run: python3 scripts/test-check-docs.py
+      - name: docs gate — frontmatter + links + structure
+        run: python3 scripts/check-docs.py
+
+  # ==========================================================================
+  # Stack gate — placeholders until wired. Manual-only so it cannot report a
+  # false green, and cannot spam red on a kit nobody has configured yet.
+  # ==========================================================================
+  stack:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -78,12 +103,5 @@ jobs:
         # e.g. npm audit --audit-level=high / pip-audit / govulncheck
         run: echo "TODO - SCA scan"
 
-      # Docs check — frontmatter validation AND link resolution. NOT optional, and not a
-      # later nicety: a docs gate that validates frontmatter but never resolves a link will
-      # print OK over a hundred broken links indefinitely (docs/00_WAYS_OF_WORKING.md §10,
-      # "Unasked-Question Gate"). §4 of that doc carries the policy this step needs —
-      # doc→doc strict everywhere; doc→code strict in current-system docs and
-      # permitted-but-printed in dated records; skip fenced code; strip `:227` line refs.
-      - name: docs check (frontmatter + links)
-        # e.g. a project script over docs/ and the top-level *.md
-        run: echo "TODO - docs check"
+      # NOTE: the docs check is NOT here — it is the `docs` job above, which already runs
+      # on every push and PR. Nothing to wire; don't re-add it as a placeholder here.

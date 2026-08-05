@@ -163,10 +163,25 @@ the frontmatter instead of hand-authored and left to rot (closes the doc-index h
 this nudges the kit from *prose-first* toward *tooling-checked*, not the other way round;
 don't let the schema grow past what a gate check actually needs.
 
-A generator + validator implementing this (frontmatter validation + a generated crosswalk,
-wired into the gate so it fails on a missing/dangling `roadmap-item` or a stale crosswalk)
-lives in the budgeteer project as `scripts/check-docs.ts` (`npm run docs:check`) — port its
-*shape*, not its stack.
+**The kit ships this, runnable from commit zero:** [`scripts/check-docs.py`](../scripts/check-docs.py)
+(`python3 scripts/check-docs.py`), Python 3 stdlib only so it needs no stack, no package
+manifest and no install. It runs as its own always-on CI job in
+[`.github/workflows/gate.yml`](../.github/workflows/gate.yml) — separate from the
+stack-specific steps, which stay manual until wired — and has its own self-test
+([`scripts/test-check-docs.py`](../scripts/test-check-docs.py)), because a gate nobody has
+watched *fail* is an assertion about itself rather than a check. It validates frontmatter
+(ids unique, well-formed, matching their `type`), resolves links under the policy above, and
+catches the structural drift that rots docs quietly: ragged or header-less tables, gaps in
+section numbering, and a README file-tree block that no longer matches the repo.
+
+One thing it does that a naïve checker cannot: **a template's links are resolved from its
+copy destination, not its own location** (`TEMPLATE_DEST` in the script). A spike-report
+template lands in `docs/spikes/`, so its link to the spine is `../`, not `../docs/` — the
+constant-prefix bug called out below, made checkable.
+
+A richer variant — adding a generated artifact crosswalk and dangling `roadmap-item`
+detection — lives in the budgeteer project as `scripts/check-docs.ts` (`npm run docs:check`);
+port its *shape*, not its stack.
 
 **The docs check must resolve links, from the first version.** Frontmatter validation without
 a link check is an *Unasked-Question Gate* (§10) — it will print `OK` over a hundred broken

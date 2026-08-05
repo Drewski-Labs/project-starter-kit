@@ -43,7 +43,7 @@ a confident report around it. Note what you will deliberately *not* do (this is 
 not production).
 
 If that reality is a **separate machine** (a Pi, NAS, VM, lab box), clear the target-host
-access checklist first ([`00_WAYS_OF_WORKING.md` §6](../docs/00_WAYS_OF_WORKING.md)) — SSH,
+access checklist first ([`00_WAYS_OF_WORKING.md` §6](../00_WAYS_OF_WORKING.md)) — SSH,
 name resolution, host-OS permissions and resource accounting are part of the time-box, and
 a measurement taken through a disabled counter reports confident zeros.
 

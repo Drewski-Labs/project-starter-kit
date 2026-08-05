@@ -64,10 +64,11 @@ types/typecheck  →  lint  →  format check  →  unit + integration  →  e2e
 
 - **A failing or skipped test blocks completion.** No exceptions, no "temporarily
   skipped."
-- CI runs the same gate as local; keep them identical. The baseline ships a CI skeleton at
-  [`.github/workflows/gate.yml`](../.github/workflows/gate.yml) encoding this order — wire
-  each step to the project's commands (it fails until configured, so a skeleton never
-  reports a false green).
+- CI runs the same gate as local; keep them identical. The baseline ships
+  [`.github/workflows/gate.yml`](../.github/workflows/gate.yml) encoding this order in two
+  jobs: **`docs`**, which is real and runs on every push/PR from commit zero, and **`stack`**,
+  whose steps are placeholders you wire to the project's commands (manual-only until then, so
+  a skeleton never reports a false green *and* never spams red).
 - Tests should need **no manual setup** — ephemeral dependencies boot as part of the test
   run.
 - Keep the exact gate **commands in one canonical place** (the project README's scripts
@@ -86,10 +87,15 @@ types/typecheck  →  lint  →  format check  →  unit + integration  →  e2e
   repo-root `scripts/`, build configs and test configs included — or a comment says why not.
   Budget the fix as **one pattern applied N times**: code that was never typechecked doesn't
   accumulate varied looseness, it accumulates whichever strict flag never got to run.
-- **The docs are part of the gate.** Wire a **link check** from the start, not "optionally,
-  later" — see [`00_WAYS_OF_WORKING.md`](00_WAYS_OF_WORKING.md) §4 for the policy it needs.
-  A documentation gate that validates frontmatter but never resolves a link is the same
-  false green as a typecheck that skips a directory.
+- **The docs are part of the gate — and this one is already wired.** The baseline ships
+  [`scripts/check-docs.py`](../scripts/check-docs.py) (`python3 scripts/check-docs.py`,
+  stdlib only) plus its self-test [`scripts/test-check-docs.py`](../scripts/test-check-docs.py).
+  It is the one gate step that needs no stack, so it is **not** a placeholder: if it is red,
+  the docs are actually broken. Policy in [`00_WAYS_OF_WORKING.md`](00_WAYS_OF_WORKING.md) §4;
+  per-project settings are the script's CONFIG block. A documentation gate that validates
+  frontmatter but never resolves a link is the same false green as a typecheck that skips a
+  directory — so this one resolves links from the first version, and prints both its coverage
+  and its permitted exceptions on every run.
 
 ## 4. Speed & hygiene
 

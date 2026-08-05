@@ -79,7 +79,7 @@ paste, right-sized. Keep them here so the report is a complete handoff, not just
 ```
 
 **PR description:** <link to the opened PR — or, if not opened yet, the filled
-[`PULL_REQUEST_TEMPLATE`](../.github/PULL_REQUEST_TEMPLATE.md) body inline.> Boxes that
+[`PULL_REQUEST_TEMPLATE`](../../.github/PULL_REQUEST_TEMPLATE.md) body inline.> Boxes that
 don't apply are marked **n/a with the reason**; §2 and §4 above are the honest source for
 what's ✅ and what's still ⚠.
 
