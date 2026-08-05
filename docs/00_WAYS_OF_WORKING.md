@@ -54,6 +54,10 @@ Principles 1–5 in §2 are the direct fix for each of these five. Two further p
    throwaway spike. (Fix for #3.)
 4. **Validate the value, not just the build.** Prove the core hypothesis ("if we do X,
    the user gets Y") with a spike before building the machinery around it. (Fix for #4.)
+   *Where the value is intrinsic and near-unfalsifiable* — a homelab, a learning build,
+   self-tooling — there is no bet a spike can kill; don't stage a theatrical one. Move the
+   risk to **feasibility and scope discipline** instead
+   ([`../templates/DISCOVERY-GUIDE.md`](../templates/DISCOVERY-GUIDE.md) §3.3).
 5. **Decided ≠ validated.** Document status must distinguish a decision on paper from one
    checked against reality. (Fix for #5.)
 6. **Usable at every step.** "Is it usable / demoable yet?" is a first-class check on
@@ -252,8 +256,32 @@ Rules:
   is not promoted to production; its *findings* are.
 - Produces a [Spike Report](../templates/SPIKE-REPORT-TEMPLATE.md) that explicitly says
   what it **confirmed**, what it **invalidated**, and the **recommended decision**.
-- The first spike of any data-driven project is a **data-profiling spike** against the
-  real source. The first spike of any product bet is a **value-hypothesis spike**.
+- **The first spike is a reality-profiling spike** — a first honest look at whatever this
+  project's reality actually *is*. Pick the variant that matches:
+  - **data-profiling** — a data-driven project: profile the real source.
+  - **hardware/load-profiling** — an infrastructure/assembly project: profile the real box
+    under the real workload. There is no dataset here; the hardware is the reality.
+  - **integration-behavior** — a project resting on a third party: profile the real API's
+    actual behavior, not its documentation.
+  - **value-hypothesis** — a product bet: the cheapest real test of the bet itself.
+
+**When the reality is a separate machine** (a Pi, a NAS, a VM, a lab box), reaching it is
+real work that happens *before* any measurement — and it is routinely unbudgeted. Clear
+these as part of the time-box, not as a surprise inside it:
+
+- **SSH on and non-interactive.** It ships disabled on some images, and an agent run stalls
+  forever on a password prompt — set up key-based auth first.
+- **A name that actually resolves.** mDNS `.local` fails on plenty of networks; keep the IP
+  (via an ARP scan) as the fallback, and put the reachable name in *one* configurable place
+  so it isn't hard-coded across the repo.
+- **The host OS can block the agent silently.** macOS's per-app **Local Network** permission
+  will stop a browser from reaching a LAN address while `curl` on the same machine succeeds.
+  A tool that "can't connect" may be facing a permission, not a network.
+- **Resource accounting has to be switched on.** Measuring is the whole point, and it can be
+  off by default: Raspberry Pi OS ships with the **memory cgroup disabled**, so `docker
+  stats` reports 0 B and memory limits silently do nothing until `cgroup_enable=memory
+  cgroup_memory=1` is set and the box rebooted. A spike that measures through a disabled
+  counter reports confident zeros.
 
 > Most painful integrations are a short, honest look at the real input away from being
 > avoided. The spike is the cheapest insurance we have.

@@ -42,16 +42,24 @@ One falsifiable sentence — the bet the whole project rests on:
 
 - **How we'd know it paid off:** <the observable signal>.
 - **Validation status:** ☐ unproven (needs a value-hypothesis spike) · ☐ spike named
-  below · ☐ validated by <spike link>.
+  below · ☐ validated by <spike link> · ☐ **intrinsic / near-unfalsifiable** — no
+  value-hypothesis spike; the risk moves to feasibility and non-goals (§5). See
+  [`DISCOVERY-GUIDE.md`](../templates/DISCOVERY-GUIDE.md) §3.3.
 
 ## 4. Riskiest assumptions & the spikes they imply
 
 The unknowns this rests on, ordered with **the most plan-invalidating first** (front-load
 risk). Each becomes a named spike.
 
+> **Reality is not always a dataset.** The first spike profiles whatever this project's
+> reality actually is — a real source (*data-profiling*), a real box under real load
+> (*hardware/load-profiling*), a real third party's behavior (*integration-behavior*), or
+> the bet itself (*value-hypothesis*). An infrastructure/assembly project has no source to
+> profile; don't go looking for one.
+
 | # | Assumption (what we believe) | Have we looked? | Cheapest way to check (→ spike) | Spike type |
 | - | ---------------------------- | --------------- | ------------------------------- | ---------- |
-| 1 | …                            | No              | …                               | data-profiling / value-hypothesis / feasibility / UX / integration |
+| 1 | …                            | No              | …                               | data-profiling / hardware-load-profiling / integration-behavior / value-hypothesis / feasibility / UX |
 | 2 | …                            | …               | …                               | …          |
 
 **First spike to run:** <type + the one falsifiable question it answers> — see

@@ -123,7 +123,7 @@ spike or one slice.
 
 | Id | Item | Kind | Value | Risk | Answers (the question) | Status | Spike report |
 | -- | ---- | ---- | ----- | ---- | ---------------------- | ------ | ------------ |
-| SPIKE-01 | <value-hypothesis / data-profiling spike> | spike | High | High | <one falsifiable question> | Planned | `spikes/01-<slug>.md` |
+| SPIKE-01 | <reality-profiling spike — data / hardware-load / integration-behavior / value-hypothesis> | spike | High | High | <one falsifiable question> | Planned | `spikes/01-<slug>.md` |
 
 ### Domain slices
 
